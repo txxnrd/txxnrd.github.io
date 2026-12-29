@@ -62,7 +62,7 @@ function showSession(data, {resumed=false}={}) {
  $('study').hidden=!data.trial;$('done').hidden=!!data.trial;
  $('progressLabel').textContent=`${data.completed} / ${data.total}문항 완료`;$('progress').value=data.completed;
  if(!data.trial)return;
- const t=data.trial;state.rate=t.started_at?Number(t.playback_rate||1):Number(localStorage.getItem('whenarena-playback-rate-v2')||t.playback_rate||1);if(![1,1.5,2,3,4].includes(state.rate))state.rate=1;state.paused=!!t.playback_paused;state.nextFrame=Math.max(0,t.frame);$('query').textContent=t.query;
+ const t=data.trial;state.rate=t.started_at?Number(t.playback_rate||1):Number(localStorage.getItem('whenarena-playback-rate-v2')||t.playback_rate||1);if(![1,1.5,2,3,4,8,16].includes(state.rate))state.rate=1;state.paused=!!t.playback_paused;state.nextFrame=Math.max(0,t.frame);$('query').textContent=t.query;
  $('frame').hidden=true;$('framePlaceholder').hidden=!!t.started_at;$('frameClock').hidden=true;$('loading').hidden=true;$('mediaError').hidden=true;
  $('trigger').hidden=t.trigger_frame!==null;$('trigger').disabled=true;
  $('answerForm').hidden=t.trigger_frame===null;$('noResponsePanel').hidden=true;$('answer').value=t.draft;
