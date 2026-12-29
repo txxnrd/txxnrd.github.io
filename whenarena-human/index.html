@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://lab-rpower5.taile19f51.ts.net:8443; img-src 'self' blob:; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WhenArena · Human Study</title><link rel="stylesheet" href="./style.css"><script src="./transport.js" defer></script><script src="./app.js" defer></script></head>
+<body>
+<header class="topbar"><a class="brand" href="./">WhenArena <span>HUMAN STUDY</span></a><div class="top-actions"><span id="identity"></span><button id="instructionsToggle" class="quiet">평가 안내</button><button id="logout" class="quiet" hidden>나가기</button></div></header>
+<main>
+<div id="error" class="notice error" role="alert" hidden></div>
+<section id="welcome" class="welcome" hidden>
+ <div class="eyebrow">WHEN TO RESPOND. WHAT TO REMEMBER.</div><h1>장면을 보고,<br>때에 맞게 답하세요.</h1>
+ <p class="lead">요청에 지정된 순간을 알아차리고, 그전에 본 장면의 정보를 떠올리는 평가입니다. 총 100문항을 독립적으로 수행합니다.</p>
+ <div class="intro-grid"><div><span class="step-label">WATCH</span><h3>요청을 읽고 관찰</h3><p>프레임이 1초씩 순서대로 표시됩니다. 과거 장면에서 답할 정보를 기억하세요.</p></div><div><span class="step-label">TRIGGER</span><h3>조건이 보이면 선택</h3><p>‘지금 응답’ 또는 Space를 누르세요. 첫 선택 시점은 고정됩니다.</p></div><div><span class="step-label">ANSWER</span><h3>본 정보로 답변</h3><p>영상이 멈추면 영어로 답변하세요. 문항 사이에는 쉬어도 됩니다.</p></div></div>
+ <div class="join-grid"><form id="joinForm" class="panel"><h2>처음 참여하기</h2><label for="label">참가자 코드</label><input id="label" placeholder="예: P001" pattern="[A-Za-z0-9_-]{1,40}" maxlength="40" required autocomplete="off"><p class="hint">연구자가 배정한 영문·숫자 코드를 사용하세요. 실명이나 이메일은 입력하지 마세요.</p><label class="check"><input id="consent" type="checkbox" required><span>아래 평가 안내를 읽었으며, 독립적으로 참여하고 응답·진행 기록이 저장되는 데 동의합니다.</span></label><button type="submit" class="primary">참여 시작</button></form>
+ <form id="resumeForm" class="panel"><h2>다른 브라우저에서 이어하기</h2><label for="recovery">복구 코드</label><input id="recovery" type="password" autocomplete="off" required><p class="hint">첫 참여 때 저장한 복구 코드를 입력하세요. 같은 브라우저에서는 자동으로 이어집니다.</p><button type="submit">기존 참여 이어하기</button></form></div>
+</section>
+<section id="recoveryPanel" class="notice" hidden><strong>복구 코드를 보관하세요.</strong> 다른 브라우저에서 이어할 때 필요합니다. <button id="downloadRecovery">복구 코드 저장</button><button id="dismissRecovery" class="quiet">확인</button></section>
+<section id="instructions" class="panel instructions" hidden><div class="section-head"><h2>참가자 안내</h2><span class="pill">독립 수행 · 정답 비공개</span></div><ol id="instructionList"></ol><p class="hint">응답 시점과 답변은 각각 평가합니다. 참가자에게 정답이나 중간 점수는 제공하지 않습니다.</p></section>
+<section id="study" hidden>
+ <div class="progress-header"><div><span class="eyebrow">YOUR PROGRESS</span><h2 id="progressLabel"></h2></div><p>첫 응답 시점 고정 · 답변 제출 후 수정 불가</p></div><progress id="progress" max="100" value="0"></progress>
+ <div class="workspace"><section class="viewer-column"><div class="query-card"><span class="eyebrow">STANDING REQUEST</span><p id="query" lang="en"></p></div>
+ <div class="frame-wrap" id="frameWrap"><div id="framePlaceholder"><span class="play-symbol">▶</span><p>요청을 읽고 준비되면 시작하세요.</p><button id="start" class="primary">이 문항 시작</button></div><img id="frame" alt="평가 영상의 현재 프레임" hidden><span id="frameClock" class="frame-clock" hidden></span><div id="loading" class="loading" hidden>다음 프레임을 불러오는 중…</div></div>
+ <div class="viewer-footer"><span id="streamState">시작 전</span><span>원본 1fps · 0–179초 · 오디오 없음</span></div><div id="mediaError" class="notice error" hidden><p>프레임을 불러오지 못했습니다. 진행 시점은 유지됩니다.</p><button id="retry">현재 단계 재시도</button></div>
+ </section>
+ <aside class="response-column"><section class="panel response-panel"><span class="eyebrow">FIRST RESPONSE</span><h2 id="responseTitle">조건이 충족되면 응답</h2><p id="responseHint">요청의 답을 알고 있어도 trigger 조건이 보일 때까지 기다리세요.</p><button id="trigger" class="trigger-button" disabled>지금 응답 <kbd>Space</kbd></button><p id="captureNote" class="hint">화면에 표시된 프레임의 초가 저장됩니다.</p>
+ <form id="answerForm" hidden><label for="answer">답변 <span lang="en">Answer in English</span></label><textarea id="answer" rows="7" maxlength="6000" placeholder="Answer only from what you have seen."></textarea><label class="check"><input id="abstained" type="checkbox"><span>답을 모르겠음</span></label><p id="saveStatus" class="save-status" aria-live="polite"></p><button type="submit" id="submit" class="primary wide">답변 제출하고 다음</button><p class="hint">응답 시점과 제출 답변은 수정할 수 없습니다.</p></form>
+ <div id="noResponsePanel" hidden><p>마지막 프레임까지 표시되었습니다. trigger를 찾지 못했다면 응답 없음으로 제출하세요.</p><button id="noResponse" class="wide">끝까지 trigger를 찾지 못함</button></div>
+ </section><div class="small-note"><b>판단 기준</b><p>조건이 처음 충족되는 순간에 응답하세요. 과거에 관찰한 사실을 정확하고 빠짐없이 답하며, 보지 못한 내용은 추측하지 마세요.</p></div></aside></div>
+</section>
+<section id="done" class="done panel" hidden><span class="eyebrow">SESSION COMPLETE</span><h1>100문항을 완료했습니다.</h1><p>모든 응답이 저장되었습니다. 참여해 주셔서 감사합니다.</p><p>독립적인 평가를 위해 정답과 중간 점수는 공개하지 않습니다.</p></section>
+</main><footer>WhenArena · Human Performance Study <span>causal-1fps-first-trigger-v1</span></footer>
+</body></html>
