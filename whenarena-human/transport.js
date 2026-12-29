@@ -14,8 +14,10 @@
   if(researchKey)headers['X-Research-Key']=researchKey;
   else if(token)headers.Authorization='Bearer '+token;
   if(data!==undefined){headers['Content-Type']='application/json';headers['X-Human-Client']='v1';}
-  const res=await fetch((config.api_origin||'')+'/api/'+path,{method:data===undefined?'GET':'POST',headers,
-   credentials:config.api_origin?'omit':'same-origin',cache:'no-store',...(data===undefined?{}:{body:JSON.stringify(data)})});
+  let res;
+  try{res=await fetch((config.api_origin||'')+'/api/'+path,{method:data===undefined?'GET':'POST',headers,
+   credentials:config.api_origin?'omit':'same-origin',cache:'no-store',...(data===undefined?{}:{body:JSON.stringify(data)})});}
+  catch{throw Error('평가 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.');}
   if(!res.ok){let v;try{v=await res.json();}catch{v={};}const e=Error(v.error||`평가 서버 요청 실패 (${res.status})`);e.status=res.status;throw e;}
   if(raw)return res;
   const value=await res.json();

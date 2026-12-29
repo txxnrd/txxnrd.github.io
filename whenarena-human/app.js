@@ -104,6 +104,7 @@ $('resumeForm').onsubmit=guarded(async()=>{error();const data=await api('resume'
 $('downloadRecovery').onclick=()=>{const content=`WhenArena human study\nParticipant: ${state.session.label}\nRecovery code: ${state.recovery}\n이 코드를 가진 사람은 참여 기록에 접근할 수 있습니다. 다른 참가자와 공유하지 마세요.\n`;const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`whenarena-${state.session.label}-recovery.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('dismissRecovery').onclick=()=>{$('recoveryPanel').hidden=true;};
 $('instructionsToggle').onclick=()=>{$('instructions').hidden=!$('instructions').hidden;};
+$('reconnect').onclick=()=>location.reload();
 $('start').onclick=guarded(start);$('trigger').onclick=guarded(trigger);$('retry').onclick=()=>{log('retry');loadFrame(state.nextFrame);};
 $('answer').oninput=scheduleDraft;$('abstained').onchange=()=>{$('answer').disabled=$('abstained').checked;scheduleDraft();};
 $('answerForm').onsubmit=guarded(()=>submit(false));$('noResponse').onclick=guarded(()=>submit(true));
@@ -114,4 +115,4 @@ window.addEventListener('beforeunload',e=>{const t=state.session?.trial;if(t?.tr
 (async()=>{try{
  const data=await api('instructions');for(const text of data.instructions){const li=document.createElement('li');li.textContent=text;$('instructionList').appendChild(li);}
  try{showSession(await api('session'),{resumed:true});}catch(e){if(e.status!==401)throw e;StudyTransport.clear();$('welcome').hidden=false;$('instructions').hidden=false;}
-}catch(e){error(e.message);}})();
+}catch(e){error(e.message);$('welcome').hidden=false;$('reconnect').hidden=false;$('joinForm').querySelector('button').disabled=true;$('resumeForm').querySelector('button').disabled=true;}})();
